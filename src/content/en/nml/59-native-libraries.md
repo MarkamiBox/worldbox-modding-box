@@ -65,7 +65,7 @@ List libraries in dependency order: a library should appear after any libraries 
 
 ## Unity Burst libraries
 
-NML recognizes Burst libraries by their names: a library whose name contains `burst` is treated as a Burst library and is automatically loaded into Unity.
+NML recognizes Burst libraries by their names: a library whose name contains `burst` is treated as a Burst library and is automatically loaded into Unity. NOTE: due to unity limitations, burst libraries are not supported on android. 
 
 A regular native library must **not** contain `burst` in its name. Reserve `burst` in library names for libraries that should be handled as Burst libraries.
 you can call burst functions normally, it is prefered to have a managed burst dll inside Assemblies which you are compiling in the unity editor with the burst library.
