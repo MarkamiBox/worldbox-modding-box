@@ -27,6 +27,8 @@ HelloBox/
 ├── Code/             <- The folder where you put your horrible code
 ├── Locales/          <- Text and translation files (en.json, etc.)
 └── GameResources/    <- Custom textures, icons, pixel art and sounds
+└── AssetBundles/     <- platform specific unity asset bundles (optional)
+└── Native/           <- platform specific native libraries (optional, advanced only)
 ```
 
 Every mod needs `mod.json`. HelloBox also needs its C# entry point. Make the other folders when you actually need them. A mod with just `mod.json` and `Code/` is a real mod. Empty folders impress nobody.
@@ -38,6 +40,9 @@ Every mod needs `mod.json`. HelloBox also needs its C# entry point. Make the oth
 - **`Code/`**: The folder where you put all your `.cs` source code files (like `Main.cs`). NML actually compiles any `.cs` file it finds anywhere in your mod, subfolders included (skipping `bin/`, `obj/`, `Properties/`, `packages/` and any folder whose name starts with a dot). So `.cs` files sitting loose next to `mod.json` work too, and some mods do that, but putting them in `Code/` is how you keep your project from turning into a landfill. **NML compiles source when needed and can reuse its compiled cache.** You do not need a separate build step for this guide.
 - **`Locales/`**: Where your translation files live (like `en.json`). Without this, all your items and traits will show up in-game as raw placeholder keys.
 - **`GameResources/`**: All your custom textures, pixel art, trait icons, weapon sprites and sounds. The name has to be exactly that, it is the one NML looks for. See **[Sprites & resources](#/nml/sprites-and-resources)**.
+- **`AssetBundles/`**: Platform specific unity asset bundles, for advanced mods. these can store prefabs, meshes, shaders, etc.
+- **`Native/`**: only in very advanced mods. this stores compiled native code, like C++, or burst libraries.
+
 
 > [!WARNING] Folder names are case-sensitive, just not on your PC
 > Windows does not care whether you wrote `Locales` or `locales`. Linux does. NML looks for `Locales` and `GameResources` spelled exactly like that, so a mod that works for you can have no text and no sprites for somebody else. Match the capitals above and the problem never exists.
@@ -183,6 +188,20 @@ That is not a simplified version for the guide. That is what most shipped mods a
 > }
 > ```
 > `IMod` is the raw interface, and `BasicMod<T>` is a ready-made class that implements it and adds the convenient parts. Both work. Use `BasicMod` unless you have a reason not to, and now you know what the other one is when you see it in somebody's source :PES5_Noted:.
+
+#### Asset Bundles
+If your mod uses asset bundles, you will have to have a folder for every platform.
+```text
+HelloBox/AssetBundles/
+├── win/              <- windows bundles
+├── linux/            <- linux bundles
+├── osx/              <- macos bundles
+├── ios/              <- IOS bundles
+└── android/          <- android bundles
+```
+
+#### Native Libraries
+look at **[Native Libraries](#/nml/native-libraries)**.  you nerd
 
 ## Next step
 
