@@ -38,6 +38,7 @@ The platform folders are:
 | `android` | Android |
 | `linux` | Linux |
 
+as you can see, IOS isnt supported! attempting to load your mod on it will fail. 
 Put each library in the folder for the platform it targets. NML loads every file it finds in the relevant platform folder, so that folder should contain only native library files using one of these extensions:
 
 - `.dll`
